@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Job Creator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="app" class="hidden">
+        <aside>
+            <div class="brand">
+                <i class="fa-solid fa-cube"></i>
+                <span>Job Manager</span>
+            </div>
+            <nav>
+                <button class="active" onclick="Navigation.switch('create')">
+                    <i class="fa-solid fa-plus-circle"></i> Nuevo Trabajo
+                </button>
+                <button onclick="Navigation.switch('list')">
+                    <i class="fa-solid fa-list-check"></i> Gestionar Trabajos
+                </button>
+                <button onclick="Navigation.switch('help')">
+                    <i class="fa-solid fa-circle-question"></i> Ayuda
+                </button>
+            </nav>
+        </aside>
+
+        <main>
+            <!-- CREATE VIEW -->
+            <div id="view-create" class="view">
+                <h1>Crear Nuevo Sistema</h1>
+                <span class="subtitle">Configura los parámetros iniciales y la jerarquía.</span>
+
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Identificador (ID)</label>
+                        <input type="text" id="job-name" placeholder="Ej: police, mechanic, mafia...">
+                    </div>
+                    <div class="input-group">
+                        <label>Nombre Visible (Label)</label>
+                        <input type="text" id="job-label" placeholder="Ej: Los Santos Police Dept">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                        <input type="checkbox" id="job-whitelisted" style="width:20px; height:20px;">
+                        <span>Activar Sistema Whitelist (Sociedad, Cuentas, Inventario Compartido)</span>
+                    </label>
+                </div>
+
+                <div class="ranks-container">
+                    <div class="rank-header">
+                        <h3>Jerarquía de Rangos</h3>
+                        <button class="btn btn-secondary" onclick="Ranks.add()">
+                            <i class="fa-solid fa-plus"></i> Añadir Rango
+                        </button>
+                    </div>
+                    <div class="rank-list" id="rank-list">
+                        <!-- Dynamic Ranks Here -->
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-secondary" onclick="App.close()">Cancelar</button>
+                    <button class="btn btn-primary" onclick="Jobs.create()">Crear Sistema</button>
+                </div>
+            </div>
+
+            <!-- LIST VIEW (Placeholder) -->
+            <div id="view-list" class="view hidden">
+                <h1>Trabajos Activos</h1>
+                <span class="subtitle">Lista de trabajos detectados en el servidor.</span>
+                <div id="job-browser" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;"></div>
+            </div>
+
+            <!-- HELP VIEW -->
+            <div id="view-help" class="view hidden">
+                <h1>Ayuda Rápida</h1>
+                <p style="color:var(--text-secondary); line-height:1.6;">
+                    Para colocar puntos (garajes, stashes, etc) usa los comandos in-game una vez creado el
+                    trabajo.<br><br>
+                    <b>Garajes:</b> Después de crear el trabajo, ve al lugar y usa el menú de puntos.<br>
+                    <b>Cambios:</b> Algunos cambios requieren reinicio del servidor para registrarse en ESX.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
